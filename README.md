@@ -1,3 +1,17 @@
+# 剧情工坊 · Story Mode
+
+在扩展设置中展开「剧情工坊」，点击「构思三条走向」，选中一条加入草稿，修改后再发送。也可先在输入框写梗概，点击「扩写输入框里的剧情」。回顾本章按摘要设置读取消息。工作台仅预览，原魔杖菜单的生成操作仍会写入聊天。
+
+## 安装中文版
+
+登录有权限的 GitHub 账号下载 ZIP，解压到 SillyTavern/data/用户目录/extensions/StoryMode-ZH/，确保 manifest.json 直接位于该目录。备份设置并停用同名原版，刷新酒馆。此版关闭自动更新。部分高级选项与原始素材仍为英文。
+
+中文版修改了界面、提示词与配置。上游项目及许可见下方。
+
+Eco54 · MIT · https://github.com/Prompt-And-Circumstance/StoryMode
+
+---
+
 # Story Mode Extension for SillyTavern
 
 **Version:** 1.1.0

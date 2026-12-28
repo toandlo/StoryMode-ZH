@@ -59,3 +59,12 @@
 
 /* Legacy */
 @import url('./lib/css/legacy-support.css');
+
+.sm-writing { padding: 14px; margin-block: 10px; background: #b29ae51a; border-left: 3px solid #aa93da; border-radius: 8px; line-height: 1.6; }
+.sm-writing small { display:block; opacity:.85; }
+.sm-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.sm-writing button { color:inherit; background:#aa93da24; border:1px solid #aa93da80; padding:5px 10px; border-radius:7px; cursor:pointer; }
+.sm-writing button:hover { background:#aa93da55; }
+.sm-output { white-space:pre-wrap; overflow-wrap:anywhere; max-height:48vh; overflow:auto; }
+.sm-output article { border-top:1px solid #aa93da55; padding-block:12px; margin-top:10px; }
+.sm-output p { margin:5px 0 10px; }

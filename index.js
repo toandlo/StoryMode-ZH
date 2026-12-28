@@ -241,29 +241,29 @@ async function showSettingsDialog(initialTab = 'overview') {
 <div class="storymode-unified-modal">
 <!-- Modal Heading -->
 <div class="storymode-modal-heading">
-<h2><i class="fa-solid fa-book-open"></i> Story Mode</h2>
+<h2><i class="fa-solid fa-book-open"></i> 剧情工坊</h2>
 <button id="storymode_settings_close_btn" class="storymode-header-close" style="margin-left: auto;">
-<i class="fa-solid fa-times"></i> Close
+<i class="fa-solid fa-times"></i> 关闭
 </button>
 </div>
 <!-- Content Area -->
 <div class="storymode-content-area">
 <!-- Tab Navigation -->
 <div class="storymode-tabs">
-<button class="storymode-tab active" data-tab="overview" title="Mode selection and current configuration overview">
-<i class="fa-solid fa-home"></i> Overview
+<button class="storymode-tab active" data-tab="overview" title="选择模式并查看当前配置">
+<i class="fa-solid fa-home"></i> 概览
 </button>
-<button class="storymode-tab" data-tab="genre-style" title="Configure story arc and writing style">
-<i class="fa-solid fa-book-open"></i> Genre & Style
+<button class="storymode-tab" data-tab="genre-style" title="设置剧情进度和写作风格">
+<i class="fa-solid fa-book-open"></i> 题材与文风
 </button>
-<button class="storymode-tab" data-tab="library" title="Browse and manage your scenario blueprint collection">
-<i class="fa-solid fa-folder-open"></i> Library
+<button class="storymode-tab" data-tab="library" title="浏览和管理剧本大纲">
+<i class="fa-solid fa-folder-open"></i> 大纲库
 </button>
 <button class="storymode-tab ${blueprintTabDisabled}" data-tab="blueprint" title="${blueprintTabTitle}">
-<i class="fa-solid fa-scroll"></i> Current Scenario
+<i class="fa-solid fa-scroll"></i> 当前剧本
 </button>
-<button class="storymode-tab" data-tab="settings" title="Configure extension settings and API options">
-<i class="fa-solid fa-gear"></i> Settings
+<button class="storymode-tab" data-tab="settings" title="扩展和接口设置">
+<i class="fa-solid fa-gear"></i> 设置
 </button>
 </div>
 <!-- Tab Content -->
@@ -455,7 +455,7 @@ function populateConnectionProfiles(content) {
         selectedProfileId = selectedProfileId || '';
 
         dropdown.empty();
-        dropdown.append('<option value="">Default API</option>');
+        dropdown.append('<option value="">默认接口</option>');
 
         if (profiles.length === 0) {
             dropdown.append('<option value="" disabled>No profiles available</option>');
@@ -542,7 +542,7 @@ function setupEventListeners() {
     $('#open_story_mode_settings').on('click', () => showSettingsDialog());
     // Open fullscreen standalone editor
     $('#open_fullscreen_editor_panel_btn').on('click', () => {
-        const editorUrl = new URL('scripts/extensions/third-party/Extension-StoryMode/standalone/index.html', window.location.origin);
+        const editorUrl = new URL('./standalone/index.html', import.meta.url);
         window.open(editorUrl.href, '_blank');
     });
 
@@ -632,18 +632,18 @@ function updateStatusDisplay() {
     const chatState = getChatStoryState();
     let statusText;
     if (!settings.enabled) {
-        statusText = 'Disabled';
+        statusText = '未启用';
     } else {
         // Get story type name from CHAT STATE (per-chat)
         const storyName = settings.storyArcEnabled && chatState.selectedStoryType
-            ? storyTypes.find(t => t.id === chatState.selectedStoryType)?.name || 'None'
-            : 'None';
+            ? storyTypes.find(t => t.id === chatState.selectedStoryType)?.name || '无'
+            : '无';
         // Get author style name from CHAT STATE (per-chat)
         const authorName = settings.authorStyleEnabled && chatState.selectedAuthorStyle
-            ? authorStyles.find(s => s.id === chatState.selectedAuthorStyle)?.name || 'Disabled'
-            : 'Disabled';
+            ? authorStyles.find(s => s.id === chatState.selectedAuthorStyle)?.name || '未启用'
+            : '未启用';
         // Build compact status - all values from CHAT STATE
-        statusText = `Story: ${storyName} | Author: ${authorName} | Arc ${chatState.currentStep}/${chatState.arcLength}`;
+        statusText = `题材：${storyName} | 文风：${authorName} | 进度 ${chatState.currentStep}/${chatState.arcLength}`;
         // Add blueprint indicator if enabled and active
         if (settings.blueprintSettings?.enabled) {
             const blueprintState = getBlueprintState();
@@ -656,7 +656,7 @@ function updateStatusDisplay() {
                     getCurrentSceneIndex()
                 );
                 if (currentScene) {
-                    statusText += ` | <span class="storymode-blueprint-indicator"><i class="fa-solid fa-scroll"></i> Blueprint: Scene ${currentScene.index + 1}/${blueprintState.blueprint.scene_plan.length}</span>`;
+                    statusText += ` | <span class="storymode-blueprint-indicator"><i class="fa-solid fa-scroll"></i> 大纲场景 ${currentScene.index + 1}/${blueprintState.blueprint.scene_plan.length}</span>`;
                 }
             }
         }
@@ -670,12 +670,12 @@ function updateStatusDisplay() {
     const badge = $('#arc_progress_badge');
     if (badge.length > 0) {
         if (chatState.currentStep === 0) {
-            badge.text(`Round 0/${chatState.arcLength} | Not Started`);
+            badge.text(`轮次 0/${chatState.arcLength} | 未开始`);
         } else if (chatState.currentStep >= chatState.arcLength) {
-            badge.text(`Arc Complete (${chatState.arcLength}/${chatState.arcLength})`);
+            badge.text(`本章结束 (${chatState.arcLength}/${chatState.arcLength})`);
         } else {
             const phaseInfo = getPhaseInfo(chatState.currentStep, chatState.arcLength);
-            badge.text(`Step ${chatState.currentStep}/${chatState.arcLength} | ${phaseInfo.phase}`);
+            badge.text(`进度 ${chatState.currentStep}/${chatState.arcLength} | ${phaseInfo.phase}`);
         }
     }
 
@@ -729,7 +729,7 @@ function updateStoryTypeDropdownInDialog(content) {
     const chatState = getChatStoryState();
     const selected = chatState.selectedStoryType; // Read from chat state
     dropdown.empty();
-    dropdown.append('<option value="">None</option>');
+    dropdown.append('<option value="">无</option>');
     // Sort story types alphabetically by name
     const sortedTypes = [...storyTypes].sort((a, b) => a.name.localeCompare(b.name));
     sortedTypes.forEach(type => {
@@ -762,7 +762,7 @@ function updateAuthorStyleDropdownInDialog(content, searchQuery = '') {
     const chatState = getChatStoryState();
     const selected = chatState.selectedAuthorStyle; // Read from chat state
     dropdown.empty();
-    dropdown.append('<option value="">None</option>');
+    dropdown.append('<option value="">无</option>');
     let filteredStyles = authorStyles;
     // Apply fuzzy search if query provided
     if (searchQuery && fuseAuthorStyles) {
@@ -795,7 +795,7 @@ function updateAuthorStyleDropdownInDialog(content, searchQuery = '') {
         const settings = extension_settings[MODULE_NAME];
         const defaultSelected = settings.defaultAuthorStyle;
         defaultDropdown.empty();
-        defaultDropdown.append('<option value="">None</option>');
+        defaultDropdown.append('<option value="">无</option>');
         filteredStyles.forEach(style => {
             const option = $('<option></option>')
                 .val(style.id)
@@ -836,7 +836,7 @@ function updateStoryTypeDropdown() {
     const chatState = getChatStoryState();
     const selected = chatState.selectedStoryType;
     dropdown.empty();
-    dropdown.append('<option value="">None</option>');
+    dropdown.append('<option value="">无</option>');
     // Sort story types alphabetically by name
     const sortedTypes = [...storyTypes].sort((a, b) => a.name.localeCompare(b.name));
     sortedTypes.forEach(type => {
@@ -861,7 +861,7 @@ function updateAuthorStyleDropdown(searchQuery = '') {
     const chatState = getChatStoryState();
     const selected = chatState.selectedAuthorStyle;
     dropdown.empty();
-    dropdown.append('<option value="">None</option>');
+    dropdown.append('<option value="">无</option>');
     let filteredStyles = authorStyles;
     // Apply fuzzy search if query provided
     if (searchQuery && fuseAuthorStyles) {
@@ -908,6 +908,7 @@ function updateArcBadge() {
  * Hook: Chat changed
  */
 function onChatChanged() {
+    document.querySelector('.sm-writing .sm-output')?.replaceChildren();
     // Reset flags
     setRegenerating(false);
     setLoadingChat(true); // Set flag to prevent increment during chat load
